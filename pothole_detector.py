@@ -78,7 +78,6 @@ def main():
 
     print(f"Alerting on classes: {[class_names[i] for i in alert_class_ids]}")
 
-    # --- Initialize Video Capture ---
     if args.source.isdigit():
         cap = cv2.VideoCapture(int(args.source))
     else:
@@ -88,7 +87,6 @@ def main():
         print(f"Error: Could not open video source '{args.source}'")
         sys.exit(1)
 
-    # --- Temporal Majority Voting Setup ---
     n = args.n
     threshold = n - args.m
     if threshold < 1: threshold = 1  # Safety check

@@ -14,3 +14,8 @@ conda activate pothole-detection
 ```bash
 pip install -r requirements.txt
 ```
+
+## Run the pothole detector
+```bash
+python pothole_detector.py --source 0
+```
