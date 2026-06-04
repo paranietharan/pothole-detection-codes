@@ -24,8 +24,8 @@ def play_alert_sound():
     """Plays an alert sound if available."""
     if SOUND_AVAILABLE:
         # Look for an 'alert.wav' file in the current directory
-        if os.path.exists('alert.wav'):
-            pygame.mixer.music.load('alert.wav')
+        if os.path.exists('alert.mp3'):
+            pygame.mixer.music.load('alert.mp3')
             pygame.mixer.music.play()
         else:
             # Fallback: System console beep
