@@ -43,7 +43,7 @@ def main():
                         help="Number of frames for temporal voting window (default: 10)")
     parser.add_argument('--m', type=int, default=5, 
                         help="Allowed missed detections. Alert triggers if >= n-m frames detect (default: 2)")
-    parser.add_argument('--conf', type=float, default=0.25, 
+    parser.add_argument('--conf', type=float, default=0.15, 
                         help="Confidence threshold for detections (default: 0.25)")
     parser.add_argument('--classes', nargs='+', 
                         default=['longitudinal_crack', 'transverse_crack', 'alligator_crack', 'pothole'],
@@ -108,7 +108,12 @@ def main():
             break
 
         # Run inference
-        results = model(frame, conf=args.conf, verbose=False)
+        results = model(
+            frame, 
+            conf=args.conf, 
+            verbose=False,
+            imgsz=800,
+            )
         
         frame_has_detection = False
         detected_classes_in_frame = set()
